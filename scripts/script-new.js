@@ -32,7 +32,6 @@ function initTypingAnimation() {
     'Still learning, still becoming.',
     'Building games, creating experiences.',
     'Passionate about code and music.',
-    'From Nepal 🇳🇵 to the world.'
   ];
 
   const typingElement = document.querySelector('.typing-text');

@@ -11,7 +11,8 @@
   --color-surface: #151932;         /* Cards background */
   --color-surface-elevated: #1a1f3a;
   --color-border: #2d3250;          /* Border lines */
-  --color-text: #e0e7ff;            /* Main text color */
+  --color-text: #e0e7ff;    
+  --color-texttoggle: #e0e7ff;        /* Main text color */
   --color-text-secondary: #94a3b8;  /* Secondary text */
   --color-heading: #ffffff;         /* Headings */
   --color-primary: #a855f7;         /* 🔥 PURPLE! Try: #4ecca3 (mint), #ff6b35 (orange) */
@@ -47,9 +48,10 @@
   --color-surface: #f1f5f9;
   --color-surface-elevated: #e2e8f0;
   --color-border: #cbd5e1;
-  --color-text: #1e293b;
-  --color-text-secondary: #64748b;
-  --color-heading: #0f172a;
+  --color-text: #e0e7ff;
+  --color-texttoggle: #565d69;
+  --color-text-secondary: #454c57;
+  --color-heading: #c6c7cc;
   --color-primary: #0d9488;
   --color-primary-dark: #0f766e;
   --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.05);
@@ -249,7 +251,7 @@ body {
   justify-content: center;
   cursor: pointer;
   transition: var(--transition-fast);
-  color: var(--color-text);
+  color: var(--color-texttoggle);
 }
 
 .theme-toggle:hover {
@@ -437,7 +439,7 @@ body {
 
 .btn-secondary {
   background: var(--color-surface);
-  color: var(--color-text);
+  color: var(--color-texttoggle);
   border: 1px solid var(--color-border);
 }
 
@@ -461,7 +463,7 @@ body {
   background: var(--color-surface);
   border: 1px solid var(--color-border);
   border-radius: 12px;
-  color: var(--color-text);
+  color: var(--color-texttoggle);
   transition: var(--transition-base);
   text-decoration: none;
 }
@@ -522,7 +524,7 @@ body {
 }
 
 .window-content code {
-  color: var(--color-text);
+  color: var(--color-heading);
 }
 
 .code-keyword { color: #c678dd; }
