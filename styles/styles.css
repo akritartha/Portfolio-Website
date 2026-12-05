@@ -5,7 +5,7 @@
   --color-primary: #4fd1c5;
   --color-white: white;
 } */
-:root {
+/* :root {
   --color-bg: #0b0f14;
   --color-surface: #131a22;
   --color-surface-2: #1b2530;
@@ -14,8 +14,19 @@
   --color-heading: #ffffff;
   --color-primary: #4fd1c5;
   --color-on-primary: #0b0f14;
-}
+} */
 
+  :root {
+    --color-bg: #0a1628;
+    --color-surface: #132236;
+    --color-surface-2: #1c3148;
+    --color-border: #2a4a63;
+    --color-text: #cbd9e6;
+    --color-heading: #ffffff;
+    --color-primary: #3b82f6; /* Bright blue */
+    --color-secondary: #06b6d4; /* Cyan */
+    --color-on-primary: #ffffff;
+  }
 [data-theme="light"] {
   --color-bg: #f6f8fa;
   --color-surface: #ffffff;
@@ -145,6 +156,7 @@ section + section::before {
   flex-direction: column;
   align-items: flex-start;
   justify-content: center;
+   background: linear-gradient(135deg, var(--color-bg) 0%, var(--color-surface) 100%);
 }
 
 .q1 {
@@ -228,6 +240,8 @@ section + section::before {
   border: 2px solid var(--color-border);
   max-width: 380px;
   border-radius: 8px;
+  
+
 }
 
 .card .tag {
@@ -337,7 +351,12 @@ footer p {
   align-items: center;
   justify-content: center;
 }
-.rail {
+/* ========================================
+   SCROLL INDICATORS - Switch by changing class on .scroll-indicator
+   Options: rocket, orb, ninja, brackets, arcade, equalizer, shapes, pokeball, circle-progress, neon-trail
+   ======================================== */
+
+.scroll-rail {
   position: fixed;
   right: 5.5rem;
   top: 15vh;
@@ -345,18 +364,292 @@ footer p {
   width: 2px;
   background-color: var(--color-border);
   pointer-events: none;
+  z-index: 100;
 }
 
-.stickman {
+.scroll-indicator {
   position: absolute;
   left: 0;
   top: 0;
-  width: 100px;
-  height: 200px;
   color: var(--color-primary);
-  transform: translate(-100%, var(--y, 0px));
+  transform: translate(-50%, var(--scroll-y, 0px));
+  transition: transform 0.1s ease-out;
 }
 
-@media (max-width: 1000px) {
-  .rail { display: none; }
+/* 1. ROCKET SHIP 🚀 */
+.scroll-indicator.rocket {
+  width: 120px;
+  height: 120px;
 }
+
+.scroll-indicator.rocket svg {
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(0 0 10px var(--color-primary));
+}
+
+.scroll-indicator.rocket .flame {
+  animation: flicker 0.2s infinite alternate;
+}
+
+@keyframes flicker {
+  from { opacity: 0.8; transform: scaleY(1); }
+  to { opacity: 1; transform: scaleY(1.2); }
+}
+
+/* 2. PROGRESS ORB WITH PARTICLES */
+.scroll-indicator.orb {
+  width: 40px;
+  height: 40px;
+}
+
+.scroll-indicator.orb .core {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--color-primary), transparent);
+  box-shadow: 0 0 20px var(--color-primary), 0 0 40px var(--color-primary);
+  animation: pulse-orb 2s infinite;
+}
+
+.scroll-indicator.orb .particle {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  background: var(--color-primary);
+  border-radius: 50%;
+  animation: particle-float 1.5s infinite;
+}
+
+@keyframes pulse-orb {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.1); }
+}
+
+@keyframes particle-float {
+  0% { transform: translate(0, 0) scale(1); opacity: 1; }
+  100% { transform: translate(var(--tx), var(--ty)) scale(0); opacity: 0; }
+}
+
+/* 3. CLIMBING NINJA */
+.scroll-indicator.ninja {
+  width: 50px;
+  height: 50px;
+}
+
+.scroll-indicator.ninja svg {
+  width: 100%;
+  height: 100%;
+  animation: climb 0.6s steps(2) infinite;
+}
+
+@keyframes climb {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(10deg); }
+}
+
+/* 4. ANIMATED CODE BRACKETS */
+.scroll-indicator.brackets {
+  width: 60px;
+  height: 60px;
+  font-family: 'Courier New', monospace;
+  font-size: 24px;
+  font-weight: bold;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+}
+
+.scroll-indicator.brackets .bracket {
+  color: var(--color-primary);
+  animation: bracket-pulse 1s ease-in-out infinite;
+}
+
+.scroll-indicator.brackets .bracket:first-child {
+  animation-delay: 0s;
+}
+
+.scroll-indicator.brackets .bracket:last-child {
+  animation-delay: 0.1s;
+}
+
+.scroll-indicator.brackets .percentage {
+  font-size: 12px;
+  color: var(--color-text);
+  min-width: 32px;
+  text-align: center;
+}
+
+@keyframes bracket-pulse {
+  0%, 100% { transform: scaleX(1); }
+  50% { transform: scaleX(1.2); }
+}
+
+/* 5. RETRO ARCADE SPRITE */
+.scroll-indicator.arcade {
+  width: 50px;
+  height: 50px;
+}
+
+.scroll-indicator.arcade svg {
+  width: 100%;
+  height: 100%;
+  animation: arcade-move 0.5s steps(2) infinite;
+}
+
+@keyframes arcade-move {
+  0%, 100% { transform: translateX(0); }
+  50% { transform: translateX(2px); }
+}
+
+/* 6. MUSIC EQUALIZER BARS */
+.scroll-indicator.equalizer {
+  width: 50px;
+  height: 50px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-around;
+  gap: 3px;
+  padding: 5px;
+}
+
+.scroll-indicator.equalizer .bar {
+  width: 6px;
+  background: var(--color-primary);
+  border-radius: 3px;
+  animation: equalizer-bounce 0.6s ease-in-out infinite;
+}
+
+.scroll-indicator.equalizer .bar:nth-child(1) { animation-delay: 0s; }
+.scroll-indicator.equalizer .bar:nth-child(2) { animation-delay: 0.1s; }
+.scroll-indicator.equalizer .bar:nth-child(3) { animation-delay: 0.2s; }
+.scroll-indicator.equalizer .bar:nth-child(4) { animation-delay: 0.3s; }
+.scroll-indicator.equalizer .bar:nth-child(5) { animation-delay: 0.4s; }
+
+@keyframes equalizer-bounce {
+  0%, 100% { height: 10px; }
+  50% { height: 30px; }
+}
+
+/* 7. MORPHING GEOMETRIC SHAPES */
+.scroll-indicator.shapes {
+  width: 50px;
+  height: 50px;
+}
+
+.scroll-indicator.shapes .shape {
+  width: 100%;
+  height: 100%;
+  background: var(--color-primary);
+  box-shadow: 0 0 15px var(--color-primary);
+}
+
+/* Shape morphs based on scroll position via JS */
+
+/* 8. POKEBALL */
+.scroll-indicator.pokeball {
+  width: 50px;
+  height: 50px;
+}
+
+.scroll-indicator.pokeball svg {
+  width: 100%;
+  height: 100%;
+  animation: pokeball-spin 3s linear infinite;
+}
+
+@keyframes pokeball-spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* 9. CIRCULAR PROGRESS */
+.scroll-indicator.circle-progress {
+  width: 60px;
+  height: 60px;
+}
+
+.scroll-indicator.circle-progress svg {
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+}
+
+.scroll-indicator.circle-progress .progress-ring {
+  fill: none;
+  stroke: var(--color-primary);
+  stroke-width: 4;
+  stroke-linecap: round;
+  transition: stroke-dashoffset 0.1s ease;
+  filter: drop-shadow(0 0 8px var(--color-primary));
+}
+
+.scroll-indicator.circle-progress .progress-bg {
+  fill: none;
+  stroke: var(--color-border);
+  stroke-width: 4;
+}
+
+.scroll-indicator.circle-progress .percentage-text {
+  font-size: 14px;
+  font-weight: bold;
+  fill: var(--color-primary);
+  text-anchor: middle;
+  dominant-baseline: middle;
+}
+
+/* 10. NEON LINE TRAIL */
+.scroll-indicator.neon-trail {
+  width: 8px;
+  height: 100%;
+  position: absolute;
+  left: -3px;
+  top: 0;
+  transform: none;
+}
+
+.scroll-indicator.neon-trail .trail {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: var(--trail-height, 0%);
+  background: linear-gradient(to bottom,
+    transparent,
+    var(--color-primary) 50%,
+    var(--color-primary)
+  );
+  box-shadow: 0 0 10px var(--color-primary), 0 0 20px var(--color-primary);
+  border-radius: 4px;
+}
+
+.scroll-indicator.neon-trail .dot {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 12px;
+  height: 12px;
+  background: var(--color-primary);
+  border-radius: 50%;
+  box-shadow: 0 0 15px var(--color-primary), 0 0 30px var(--color-primary);
+  animation: neon-pulse 1.5s infinite;
+}
+
+@keyframes neon-pulse {
+  0%, 100% { box-shadow: 0 0 15px var(--color-primary), 0 0 30px var(--color-primary); }
+  50% { box-shadow: 0 0 25px var(--color-primary), 0 0 50px var(--color-primary); }
+}
+
+/* Hide on mobile */
+@media (max-width: 1000px) {
+  .scroll-rail { display: none; }
+  .scroll-indicator { display: none; }
+}
+
+.btn:hover {
+    box-shadow: 0 0 20px var(--color-primary);
+    border-color: var(--color-primary);
+  }
+

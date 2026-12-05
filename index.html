@@ -165,17 +165,15 @@
     <footer>
         <p>© 2026 Kritartha Adhikari.</p>
     </footer>
-    <div class="rail" aria-hidden="true">
-        <svg class="stickman" id="stickman" viewBox="0 0 40 80" width="0" height="0"
-            fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round">
-            <circle cx="20" cy="12" r="8"/>
-            <line x1="20" y1="20" x2="20" y2="50"/>
-            <line x1="20" y1="28" x2="8" y2="40"/>
-            <line x1="20" y1="28" x2="38" y2="18"/>
-            <line x1="20" y1="50" x2="10" y2="72"/>
-            <line x1="20" y1="50" x2="30" y2="72"/>
-        </svg>
+
+    <!-- SCROLL INDICATOR - Change class to switch design:
+         rocket, orb, ninja, brackets, arcade, equalizer, shapes, pokeball, circle-progress, neon-trail -->
+    <div class="scroll-rail" aria-hidden="true">
+        <div class="scroll-indicator rocket" id="scrollIndicator">
+            <!-- Content will be injected by JavaScript -->
+        </div>
     </div>
+
 <script src="script.js"></script>
 </body>
 </html>
