@@ -419,3 +419,11 @@ console.log(
   '%cStill learning, still becoming. 💻',
   'font-size: 14px; color: #4fd1c5;'
 );
+
+AOS.init({
+  duration: 800,
+  once: true,
+  disable: function () {
+    return window.innerWidth < 768; // off on phones, on for tablets and desktop
+  }
+});
