@@ -1,11 +1,6 @@
-/* ===================================
-   MODERN PORTFOLIO - KRITARTHA ADHIKARI
-   =================================== */
-
 /* CSS Variables */
 :root {
   /* Colors - Dark Theme (Midnight Blue & Cyan) */
-  /* 🎨 CHANGE THESE TO CUSTOMIZE YOUR SITE! */
   --color-bg: #0a0e27;              /* Background - try #1a1a2e for darker */
   --color-bg-secondary: #0f1428;
   --color-surface: #151932;         /* Cards background */
@@ -15,9 +10,9 @@
   --color-texttoggle: #e0e7ff;        /* Main text color */
   --color-text-secondary: #94a3b8;  /* Secondary text */
   --color-heading: #ffffff;         /* Headings */
-  --color-primary: #a855f7;         /* 🔥 PURPLE! Try: #4ecca3 (mint), #ff6b35 (orange) */
+  --color-primary: #a855f7;         /*  PURPLE Try: #4ecca3 (mint), #ff6b35 (orange) */
   --color-primary-dark: #8b3fd9;
-  --color-secondary: #f97316;       /* 🔥 ORANGE! Try: #00f5ff (cyan), #fbbf24 (yellow) */
+  --color-secondary: #f97316;       /*  ORANGE Try: #00f5ff (cyan), #fbbf24 (yellow) */
   --color-accent: #f59e0b;
   --color-success: #10b981;
   --color-error: #ef4444;
@@ -87,9 +82,8 @@ body {
   color: var(--color-bg);
 }
 
-/* ===================================
-   ANIMATED BACKGROUND
-   =================================== */
+/*ANIMATED BACKGROUND*/
+  
 .bg-animation {
   position: fixed;
   top: 0;
@@ -161,9 +155,7 @@ body {
   mask-image: radial-gradient(ellipse 80% 50% at 50% 50%, black 40%, transparent 100%);
 }
 
-/* ===================================
-   NAVIGATION
-   =================================== */
+/* NAVIGATION*/
 .navbar {
   position: fixed;
   top: 0;
@@ -274,9 +266,7 @@ body {
   display: block;
 }
 
-/* ===================================
-   HERO SECTION
-   =================================== */
+/*HERO SECTION */
 .hero {
   min-height: 100vh;
   display: flex;
@@ -596,9 +586,7 @@ body {
   }
 }
 
-/* ===================================
-   SECTIONS
-   =================================== */
+/*SECTIONS */
 .section {
   padding: var(--section-padding) 2rem;
   position: relative;
@@ -632,9 +620,7 @@ body {
   margin-bottom: 1rem;
 }
 
-/* ===================================
-   ABOUT SECTION
-   =================================== */
+/*ABOUT SECTION*/
 .about-grid {
   display: grid;
   grid-template-columns: 1.2fr 0.8fr;
@@ -734,9 +720,7 @@ body {
   }
 }
 
-/* ===================================
-   SKILLS SECTION
-   =================================== */
+/*SKILLS SECTION */
 .skills-container {
   display: grid;
   gap: 2rem;
@@ -802,9 +786,7 @@ body {
   color: white;
 }
 
-/* ===================================
-   PROJECTS SECTION
-   =================================== */
+/*PROJECTS SECTION */
 .projects-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
@@ -970,9 +952,7 @@ body {
   color: var(--color-text-secondary);
 }
 
-/* ===================================
-   CONTACT SECTION
-   =================================== */
+/*CONTACT SECTION */
 .contact-content {
   display: grid;
   grid-template-columns: 1.2fr 0.8fr;
@@ -1101,9 +1081,9 @@ body {
   }
 }
 
-/* ===================================
+/*
    FOOTER
-   =================================== */
+ */
 .footer {
   background: var(--color-surface);
   border-top: 1px solid var(--color-border);
@@ -1162,9 +1142,9 @@ body {
   font-size: 0.875rem;
 }
 
-/* ===================================
+/* 
    ROCKET SCROLL INDICATOR (from previous)
-   =================================== */
+*/
 .scroll-rail {
   position: fixed;
   right: 5.5rem;
@@ -1205,9 +1185,9 @@ body {
   to { opacity: 1; transform: scaleY(1.2); }
 }
 
-/* ===================================
+/* 
    AOS ANIMATION ATTRIBUTES
-   =================================== */
+*/
 [data-aos] {
   opacity: 0;
   transition: opacity 0.6s ease, transform 0.6s ease;
@@ -1241,9 +1221,8 @@ body {
   transform: translateX(0);
 }
 
-/* ===================================
-   RESPONSIVE
-   =================================== */
+/*
+   RESPONSIVE*/
 @media (max-width: 1024px) {
   :root {
     --section-padding: 80px;
